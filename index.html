@@ -19,6 +19,7 @@ list-style:none;
 margin:0;
 padding:0;
 display:flex;
+justify-content: center;
 }
 nav ul li{
 margin-right:20px;
@@ -36,45 +37,66 @@ color:blue;
 </style>
 </head>
 <body>
+
+
+<audio id="click-sound" src="oops.mp3" preload="auto"></audio>
+<audio id="click-effect" src="mouseclick.mp3" preload="auto"></audio>
+
+
 <!-- Navigation Bar -->
 <nav>
 <ul>
-<li><a href="#">About</a></li>
-<li><a href="https://thatonemfinultrakill.github.io/Website/">Gallery</a></li>
-<li><a href="#">Contact</a></li>
+<li><a href="#" onclick="document.getElementById('click-sound').play();">About</a></li>
+<li><a href="https://thatonemfinultrakill.github.io/Website/" onclick="document.getElementById('click-effect').play();">Gallery</a></li>
+<li><a href="#" onclick="document.getElementById('click-sound').play();">Contact</a></li>
 </ul>
 </nav>
 
-<body>
-<h1 style="color:rgb(255, 24, 117); text-align:center;">Welcome My Personal Website</h1>
-<h2 style="text-align: center;">Hi, I am Jamela Dale M. Fetalvo </h2>
-<h3 style="margin-top: 50px; margin-left: 50px;"> My interests are; </h3>
-
 <style>
-  .text-box {
-    background-color: #f3f4f6;
-    color: #111827;
-    padding: 16px;         
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    width: fit-content;
-	position: relative;
-	top: 10px;
-	left: 20px;
+  .box {
+    width: 300px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 16px;
+	margin: 100px auto 0 auto;
+    background-color:#adabc1;
+  }
+  .box img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+  .special-box {
+    width: 300px;
+	margin-left: 10px;
+	margin-right: auto;
   }
 </style>
 
-<div class="text-box">
-  watching a lot of movies, my favorites of which are: Puss in Boots, the entires Cars trilogy, and Coraline. <br>
+<body>
+<h1 style="color:rgb(255, 24, 117); text-align:center;">Welcome My Personal Website</h1>
+
+<div class="box">
+  <img src="waiting.gif"; style="width:200px; height:200px;">
+  <h2>Hi, I am Jamela Dale M. Fetalvo</h3>
+  <p>I like to watch a lot of movies, my favorites of which are: Puss in Boots, the entires Cars trilogy, and Coraline. <br>
 I like listening to music and albums. My favorite albums are, Sinister Minds, and After Studio Hours. <br>
-I also like to draw stuff.
+I also like to draw stuff. I'm not that much of a social person, usually I just stick to myself, but I won't mind a conversation here and there. </p>
 </div>
 
-<h2 style="margin-top: 50px; margin-left: 50px;">My Favorite Image</h2>
-<img src="images/Sonion.png"; style="transform: translate(50px, 5px);" "width:200px; height:200px;">
+
+<body>
+
+<div class="box special-box">
+  <h3>My Favorite Image</h3>
+  <img src="images/Sonion.png">
+	
+	<h4>My favorite audio</h4>
+	<audio controls>
+    <source src="Skies.mp3" type="audio/mpeg">
+  </div>
+</div>
+</body>
+
 <body style="background-color: rgb(255, 246, 140);">
-<h3 style="margin-top: 50px; margin-left: 50px;"> My Favorite Audio</h3>
-<audio controls>
-<source src="Skies.mp3" type="audio/mpeg">
-</audio>
 </html>
