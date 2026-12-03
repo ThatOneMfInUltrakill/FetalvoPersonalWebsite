@@ -101,4 +101,77 @@ I also like to draw stuff. I'm not that much of a social person, usually I just 
 </body>
 
 <body style="background-color: rgb(255, 246, 140);">
+ ---BOX-FOLLOWER---
+<meta charset="UTF-8">
+  <title>Elastic Mouse Follower</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #f4f4f9;
+    }
+
+    #follower-box {
+      width: 120px;
+      height: auto;
+      background-color: transparent;
+      border-radius: 12px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+	  transition: transform 1.0s ease-out;
+      z-index: 9999;
+      /* No CSS transition here—JS handles the spring physics */
+    }
+  </style>
+</head>
+<body>
+
+  <img id="follower-box" src="images/Mart_animatedNEW.gif" alt="">
+
+  <script>
+    const box = document.getElementById('follower-box');
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let boxX = mouseX;
+    let boxY = mouseY;
+
+    // Velocity tracks momentum so the box overshoots the cursor
+    let velX = 0;
+    let velY = 0;
+
+    // Tune these two numbers to change the feel:
+    const stiffness = 0.08; // Pull strength (higher = faster snap)
+    const damping = 0.80;   // Friction (closer to 1 = more bounces; lower = stops faster)
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animate() {
+      // 1. Calculate spring force pulling toward the mouse
+      const forceX = (mouseX - boxX) * stiffness;
+      const forceY = (mouseY - boxY) * stiffness;
+
+      // 2. Add force to velocity, then apply friction (damping)
+      velX = (velX + forceX) * damping;
+      velY = (velY + forceY) * damping;
+
+      // 3. Apply velocity to the box's position
+      boxX += velX;
+      boxY += velY;
+
+      box.style.transform = `translate(${boxX}px, ${boxY}px) translate(-50%, -50%)`;
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+
+</body>	
+	
 </html>
